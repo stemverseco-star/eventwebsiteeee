@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | STEMverse</title>
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body id="top">
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+<header class="navbar">
+  <div class="nav-left">
+    <a href="index.html" class="logo">STEMverse</a>
+    <nav class="nav-links" id="nav" aria-label="Main">
+      <a href="home2.html" class="nav-link">About Us</a>
+      <a href="contactus.html" class="nav-link">Contact Us</a>
+      <a href="junior-robotics.html" class="nav-link active">STEMkit</a>
+      <a href="https://learn.stemverseofficial.com/" class="nav-link">The app</a>
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search products…" aria-label="Search products">
+        <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+      <a href="#" class="signin"><i class="fa-solid fa-user"></i> Sign In</a>
+    </nav>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" id="cartBtn" aria-label="Open bag"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount" class="badge">0</span></button>
+    <button class="nav-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="page-title">
+    <span class="brand-badge">🚀 STEMkits &amp; Gear</span>
+    <h1>Our <span class="highlight-text">Products</span></h1>
+    <p>Hands-on STEM kits, robotics and lab gear for young innovators.</p>
+  </section>
+
+  <section class="toolbar">
+    <div class="filters">
+      <select id="category" aria-label="Category"><option value="">All categories</option></select>
+      <label class="price-filter">Max price <b id="priceLabel">$100</b>
+        <input type="range" id="price" min="10" max="100" step="5" value="100"></label>
+      <select id="sort" aria-label="Sort">
+        <option value="newest">Newest</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="title">Name A–Z</option>
+      </select>
+    </div>
+    <div class="view-toggle" role="group" aria-label="Grid layout">
+      <button data-cols="1" aria-label="One per row"><i class="fa-solid fa-square"></i></button>
+      <button data-cols="2" class="on" aria-label="Two per row"><i class="fa-solid fa-table-cells-large"></i></button>
+    </div>
+  </section>
+  <p class="result-count" id="resultCount"></p>
+  <section id="grid" class="grid cols-2" aria-live="polite"></section>
+  <nav class="pager" id="pager" aria-label="Pagination"></nav>
+
+  <section class="kit">
+    <div><h2>Download our Product Kit</h2><p>Full catalog, specs and pricing in one file.</p></div>
+    <button class="btn gold" id="downloadKit"><i class="fa-solid fa-download"></i> Download Kit</button>
+  </section>
+
+  <section class="reco">
+    <h2>You May <span class="highlight-text">Also Like</span></h2>
+    <div class="carousel" id="reco"></div>
+  </section>
+</main>
+
+<footer class="partners-footer">
+  <div class="foot-grid">
+    <div><h4>STEMverse</h4><p>Building STEM brilliance, one student at a time.</p></div>
+    <div><h4>Shop</h4><a href="#">All Products</a><a href="#">Gift Cards</a></div>
+    <div><h4>Support</h4><a href="contactus.html">Contact</a><a href="#" data-policy="shipping">Shipping</a><a href="#" data-policy="returns">Returns</a></div>
+    <div><h4>Policies</h4><a href="#" data-policy="privacy">Privacy Policy</a><a href="#" data-policy="terms">Terms of Service</a><a href="#" data-policy="refund">Refund Policy</a></div>
+  </div>
+  <p class="copy">© 2026 STEMverse. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <button class="close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="modal-body">
+    <div class="gallery"><div class="main-img" id="mainImg"></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="info">
+      <p class="pid" id="mId"></p>
+      <h2 id="mTitle"></h2>
+      <p class="price" id="mPrice"></p>
+      <p id="mDesc"></p>
+      <h4>Details</h4>
+      <ul id="mDetails"></ul>
+      <button class="btn block" id="addBag"><i class="fa-solid fa-bag-shopping"></i> ADD TO BAG</button>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head"><h3>Your Bag</h3><button class="close static" id="drawerClose" aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="ship"><p id="shipMsg"></p><div class="bar"><div id="shipBar"></div></div></div>
+  <div class="items" id="items"></div>
+  <div class="drawer-foot">
+    <div class="subtotal"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+    <button class="btn block outline" id="viewBag">VIEW BAG</button>
+    <button class="btn block" id="checkout">CHECKOUT</button>
+    <button class="link" id="continueBtn">CONTINUE SHOPPING</button>
+  </div>
+</aside>
+<div class="curtain-backdrop" id="curtainBackdrop"></div>
+<div class="curtain" id="curtain" role="dialog" aria-modal="true" aria-labelledby="curtainTitle" aria-hidden="true">
+  <div class="curtain-inner">
+    <button class="close static" id="curtainClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <h2 id="curtainTitle"></h2>
+    <div id="curtainBody">
+      <section data-policy="privacy" data-title="Privacy Policy" hidden>
+        <p><em>Last updated: DD Month YYYY</em></p>
+        <h3>1. Information we collect</h3><p>Write your point here…</p>
+        <h3>2. How we use it</h3><p>Write your point here…</p>
+      </section>
+      <section data-policy="terms" data-title="Terms of Service" hidden><p>Write your terms here…</p></section>
+      <section data-policy="refund" data-title="Refund Policy" hidden><p>Write your refund policy here…</p></section>
+      <section data-policy="shipping" data-title="Shipping" hidden><p>Write your shipping info here…</p></section>
+      <section data-policy="returns" data-title="Returns" hidden><p>Write your returns info here…</p></section>
+    </div>
+  </div>
+</div>
+<script src="products.js"></script>
+</body>
+</html>
